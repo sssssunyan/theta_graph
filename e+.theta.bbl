@@ -1,0 +1,83 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Anonymous(2026)]{ThetaC3}
+Anonymous.
+\newblock Theta graphs {$\theta_{ab3}$} are {$e$}-positive.
+\newblock Unrefereed candidate manuscript, version~1.1.0-candidate, 12 October
+  2026.
+\newblock
+  \href{https://github.com/ipitchford/theta-graphs-c3-e-positive/blob/c38c9fdb3fa7bbfba83e388b0f87c6aad9707f73/paper.pdf}{GitHub
+  manuscript}, commit \texttt{c38c9fd}.
+
+\bibitem[Chen et~al.(2026)Chen, He, and Wang]{CHW26}
+L.~Chen, Y.T. He, and D.G.L. Wang.
+\newblock Clocks are {$e$}-positive.
+\newblock \emph{Discrete Math.}, 349\penalty0 (1):\penalty0 114723, 2026.
+\newblock \href{https://arxiv.org/abs/2410.07581}{arXiv:2410.07581}.
+
+\bibitem[Flajolet and Sedgewick(2009)]{FS09B}
+P.~Flajolet and R.~Sedgewick.
+\newblock \emph{Analytic Combinatorics}.
+\newblock Cambridge University Press, Cambridge, 2009.
+\newblock \href{https://algo.inria.fr/flajolet/Publications/book.pdf}{Book}.
+
+\bibitem[Gould(1999)]{Gou99}
+H.W. Gould.
+\newblock The {Girard--Waring} power sum formulas for symmetric functions and
+  {Fibonacci} sequences.
+\newblock \emph{Fibonacci Quart.}, 37\penalty0 (2):\penalty0 135--140, 1999.
+\newblock \href{https://www.fq.math.ca/Scanned/37-2/gould.pdf}{Published
+  article}.
+
+\bibitem[Macdonald(1995)]{Mac95B}
+I.G. Macdonald.
+\newblock \emph{Symmetric Functions and Hall Polynomials}.
+\newblock Oxford Mathematical Monographs. Clarendon Press, Oxford, 2nd edition,
+  1995.
+\newblock
+  \href{https://math.berkeley.edu/~corteel/MATH249/macdonald.pdf}{Book}.
+
+\bibitem[Sagan and Tom(2026)]{ST26}
+B.E. Sagan and F.~Tom.
+\newblock Chromatic symmetric functions and change of basis.
+\newblock \emph{Algebr. Comb.}, 9\penalty0 (1):\penalty0 307--325, 2026.
+\newblock
+  \href{https://alco.centre-mersenne.org/articles/10.5802/alco.468/}{Published
+  article}.
+
+\bibitem[Stanley(1995)]{Sta95}
+R.P. Stanley.
+\newblock A symmetric function generalization of the chromatic polynomial of a
+  graph.
+\newblock \emph{Adv. Math.}, 111\penalty0 (1):\penalty0 166--194, 1995.
+\newblock \href{https://math.mit.edu/~rstan/pubs/pubfiles/100.pdf}{Author's
+  manuscript}.
+
+\bibitem[Stanley(2011)]{Sta11B}
+R.P. Stanley.
+\newblock \emph{Enumerative Combinatorics, Vol.~1}.
+\newblock Number~49 in Cambridge Studies in Advanced Mathematics. Cambridge
+  University Press, Cambridge, 2nd edition, 2011.
+\newblock \href{https://math.mit.edu/~rstan/ec/ec1.pdf}{Author's manuscript}.
+
+\bibitem[Wang(2026)]{Wang26}
+D.G.L. Wang.
+\newblock All cycle-chords are {$e$}-positive.
+\newblock \emph{Ann. Comb.}, 30:\penalty0 1179--1189, 2026.
+\newblock
+  \href{https://link.springer.com/article/10.1007/s00026-025-00753-2}{Published
+  article}.
+
+\bibitem[Wang and Wang(2023)]{WW23-JAC}
+D.G.L. Wang and M.M.Y. Wang.
+\newblock The {$e$}-positivity of two classes of cycle-chord graphs.
+\newblock \emph{J. Algebraic Combin.}, 57\penalty0 (2):\penalty0 495--514,
+  2023.
+\newblock \href{https://arxiv.org/abs/2112.06679}{arXiv:2112.06679}.
+
+\end{thebibliography}
