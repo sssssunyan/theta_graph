@@ -1,4 +1,4 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{9}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -19,12 +19,6 @@ L.~Chen, Y.T. He, and D.G.L. Wang.
 \newblock Clocks are {$e$}-positive.
 \newblock \emph{Discrete Math.}, 349\penalty0 (1):\penalty0 114723, 2026.
 \newblock \href{https://arxiv.org/abs/2410.07581}{arXiv:2410.07581}.
-
-\bibitem[Flajolet and Sedgewick(2009)]{FS09B}
-P.~Flajolet and R.~Sedgewick.
-\newblock \emph{Analytic Combinatorics}.
-\newblock Cambridge University Press, Cambridge, 2009.
-\newblock \href{https://algo.inria.fr/flajolet/Publications/book.pdf}{Book}.
 
 \bibitem[Gould(1999)]{Gou99}
 H.W. Gould.

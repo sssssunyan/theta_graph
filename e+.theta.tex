@@ -67,6 +67,7 @@ urlcolor=cyan!45!black
 \newaliascnt{remark}{theorem}
 \newtheorem{remark}[remark]{Remark}
 \aliascntresetthe{remark}
+\newtheorem*{remark*}{Remark}
 
 
 % Link textual citation authors and join exactly two citations with "and".
@@ -176,7 +177,12 @@ urlcolor=cyan!45!black
 
 \begin{document}
 \begin{abstract}
-We prove Wang’s conjecture that every theta graph is \(e\)-positive. We derive a trivariate generating function for the chromatic symmetric functions of theta graphs and show that its numerator is a linear combination of products of at most three elementary symmetric functions. We develop an allocation method that exploits this restriction to decompose the generating function into a sum of \(e\)-positive series.
+We prove Wang's conjecture that every theta graph is $e$-positive.
+We derive a trivariate generating function for the chromatic symmetric
+functions of theta graphs. Each term in the elementary expansion of
+its numerator contains at most three elementary factors. By distributing
+the terms with one or two factors among the three arms, we decompose
+the generating function into a sum of $e$-positive series.
 \end{abstract}
 \maketitle
 % Accommodate the dated title-page footnote in the AMSArt layout.
@@ -186,16 +192,13 @@ We prove Wang’s conjecture that every theta graph is \(e\)-positive. We derive
 \label{sec:introduction}
 For positive integers~$\alpha,\beta,\gamma$,
 the \emph{theta graph} $\Theta(\alpha,\beta,\gamma)$ consists of three paths
-with common distinct endpoints and no common internal vertices.
-The parameters $\alpha,\beta,\gamma$ count edges.
-We call these three paths the \emph{arms}.
+of lengths $\alpha,\beta,\gamma$ joining the same two distinct vertices
+and having pairwise disjoint interiors. We call these paths the \emph{arms}.
 The \emph{arm parameters} $(r,s,t)=(\alpha-1,\,\beta-1,\,\gamma-1)$
 count the internal vertices of the respective paths.
 Thus the graph has $n=r+s+t+2$ vertices.
-An arm parameter of zero means that the corresponding path is a single edge.
-If several paths are single edges,
-we merge the repeated edges,
-which impose the same proper-coloring constraint.
+We allow parallel edges, since they do not affect
+the chromatic symmetric function.
 
 For a finite graph~$G$ with vertex set~$V(G)$,
 a \emph{proper coloring} is a map
@@ -217,12 +220,12 @@ Our main result proves a conjecture of \citet[Conj.~4.1]{Wang26}.
 Every theta graph is $e$-positive.
 \end{theorem}
 By symmetry, we may assume that $\alpha\ge\beta\ge\gamma\ge1$.
-For $\gamma=1$ and $\beta\ge2$,
-\citet[Thm.~3.3]{Wang26} proved the cycle-chord case.
-If $\beta=\gamma=1$, merging repeated edges gives a cycle or a single edge,
-covered by \citet[Props.~5.3 and~5.4]{Sta95}.
-For $\gamma=2$,
-\citet[Thm.~1.2]{CHW26} proved the clock case.
+When $\gamma=1$ and $\beta\ge2$, the graph is a cycle with a chord,
+a case proved by \citet[Thm.~3.3]{Wang26}.
+When $\beta=\gamma=1$, the graph has the same proper colorings as
+$C_{\alpha+1}$ if $\alpha\ge2$, and as $K_2$ if $\alpha=1$.
+Both are $e$-positive by \citet[Props.~5.3 and~5.4]{Sta95}.
+\citet[Thm.~1.2]{CHW26} proved the case $\gamma=2$ (the clock graphs).
 An earlier unrefereed manuscript \citep[Thm.~1]{ThetaC3} claimed the case
 $\gamma=3$. Our proof does not rely on that manuscript.
 
@@ -232,12 +235,14 @@ and \citet[Thms.~3.1 and~3.2]{CHW26} gave two expansions
 indexed by compositions for arbitrary theta graphs.
 We derive a trivariate generating function that records the number of
 internal vertices on each arm. Its numerator contains products of at most
-three elementary symmetric functions, some with negative coefficients.
-Each arm contributes a denominator factor whose reciprocal supplies
-additional elementary symmetric functions with positive coefficients.
-We use these contributions in two steps, first allocating the linear terms
-among the arms to offset negative quadratic coefficients, then allocating
-the resulting quadratic terms to offset negative cubic coefficients.
+three elementary symmetric functions. Some of these products have
+negative coefficients. Each arm contributes a denominator factor whose
+reciprocal is a geometric series. Each term of the common ratio has a
+positive coefficient and exactly one elementary factor.
+We first distribute the terms with one elementary factor
+among the arms to offset negative coefficients of products of two factors.
+We then use the resulting terms with two factors to do the same for
+products of three factors.
 
 
 
@@ -251,15 +256,13 @@ e_j(\mathbf x)=\sum_{i_1<\cdots<i_j}x_{i_1}\cdots x_{i_j},
 p_j(\mathbf x)=\sum_i x_i^j.
 \]
 We put $e_0=1$ and $e_j=0$ for $j<0$.
-On a finite alphabet of~$m$ variables,
-we also have $e_j=0$ for $j>m$.
 A \emph{partition}~$\lambda$ is a finite weakly decreasing list of positive integers.
 Its \emph{size} is $\abs{\lambda}=\sum_i\lambda_i$,
 and its \emph{length} $\ell(\lambda)$ is its number of parts.
+We set $\lambda_i=0$ for $i>\ell(\lambda)$.
 We write $\lambda\vdash n$ if $\lambda$ is a partition of~$n$.
 For any finite sequence $\lambda$ of nonnegative integers,
 put $e_\lambda=\prod_i e_{\lambda_i}$.
-For a partition~$\lambda$, put $p_\lambda=\prod_i p_{\lambda_i}$.
 
 For a symmetric function~$F$,
 the scalar $[e_\lambda]F$ is its \emph{ordinary coefficient} in the \emph{elementary basis}.
@@ -267,436 +270,502 @@ In particular,
 \[
 X_G=\sum_{\lambda\vdash \abs{V(G)}}[e_\lambda]X_G\,e_\lambda.
 \]
-For a partition~$\lambda$, the \emph{elementary length} of~$e_\lambda$
-is $\ell(\lambda)$.
-Its total degree in the color variables is $\abs{\lambda}$.
-For example,
-the monomial $e_2 e_4^2$ has elementary length three and degree ten.
-We call terms of elementary length one \emph{linear},
-terms of length two \emph{quadratic},
-and terms of length three \emph{cubic}.
-If $e_a e_b e_c$ has a nonzero coefficient in~$X_G$,
-then $G$ has $a+b+c$ vertices.
 
-Write $m_j(\lambda)=\#\{i\colon\lambda_i=j\}$ and
+For a partition~$\lambda$, we call $e_\lambda$
+\emph{linear}, \emph{quadratic}, or \emph{cubic}
+according as $\ell(\lambda)=1$, $2$, or $3$, respectively.
+
+For any list of positive parts, write $m_j(\lambda)=\#\{i\colon\lambda_i=j\}$ and
 \[
 \lambda^!=\prod_{j\ge 1}m_j(\lambda)!.
 \]
-The same multiplicity definition applies to any list of parts.
 To count occurrences of equal parts separately,
 we use the \emph{labeled coefficient}
 \[
 [e_\lambda]_{\lab}F=\lambda^![e_\lambda]F.
 \]
 The ordinary and labeled coefficients have the same sign since $\lambda^!>0$.
-If $k$ is a part of~$\lambda$, write $\lambda\setminus k$ for the list
-obtained by deleting one occurrence of~$k$.
+For example, $[e_p^2]_{\lab}F=2[e_p^2]F$, since the two occurrences
+of $p$ are distinguished.
 
-The variables~$u,v,w$ mark the three arm parameters.
-For a formal series~$F$ with symmetric function coefficients,
-the notation $[u^r v^s w^t e_\lambda]F$ means
-$[e_\lambda]([u^r v^s w^t]F)$.
-We compare series \emph{coefficientwise} in this basis.
-In particular,
-the inequality $F\ge 0$ means that all these coefficients are nonnegative.
+We write the arm vector and the corresponding generating function variables as
+\[
+\mathbf v=(v_1,v_2,v_3)=(r,s,t),\qquad
+\mathbf z=(z_1,z_2,z_3)=(u,v,w),
+\]
+so that $\mathbf z^{\mathbf v}=u^rv^sw^t$.
+For a formal power series $F$ in $u,v,w$ with symmetric function coefficients,
+we write $F\ge0$ if $[e_\lambda][\mathbf z^{\mathbf v}]F\ge0$
+for all $r,s,t\ge0$ and all partitions $\lambda$.
 
-In the cubic arguments,
-we list the three elementary parts in the order $a\ge b\ge c$.
-They satisfy $a+b+c=r+s+t+2$.
-Sorting the parts and sorting the arms are independent operations.
-The adjective \emph{middle} will refer to the part~$b$.
+\Cref{sec:kernel} derives the generating function for theta graphs
+and computes the $e$-coefficients of its numerator.
+\Cref{sec:allocation} introduces the two allocations.
+\Cref{sec:quadratic} proves that the quadratic coefficients and their
+allocations are nonnegative.
+\Cref{sec:raw} proves that the cubic coefficients after allocation are nonnegative.
+\Cref{sec:completion} completes the proof of \cref{thm:main}.
 
-\Cref{sec:kernel} derives the numerator and its coefficients.
-\Cref{sec:allocation} explains how the allocations cancel denominators.
-The quadratic estimate in \cref{sec:quadratic} bounds the contribution
-from an arm in terms of the other two.
-In \cref{sec:raw,sec:allocated-cubic} we prove that the cubic residual
-is nonnegative by considering how many arm parameters are at least~$b$.
-
-
-
-
-\section{The transfer kernel and its elementary coefficients}
+\section{The generating function and its numerator}
 \label{sec:kernel}
-We first fix the two endpoint colors.
-The internal vertices of the three paths can then be colored independently.
-We work on a finite alphabet $\mathbf x=(x_1,\dots,x_m)$.
-For $\mathcal A\subseteq\{x_1,\dots,x_m\}$, define
+Once the endpoint colors are fixed, the three arms can be colored
+independently. We therefore start with a single path. For any subset $\mathcal A$ of $\{x_1,x_2,\dots\}$, define
 \begin{equation}
 \label{eq:elementary-generating-series}
+\begin{aligned}
 E(\mathcal A;z)
-=\prod_{x_i\in\mathcal A}(1+zx_i),
-\qquad
+&=\prod_{x_i\in\mathcal A}(1+zx_i)
+=\sum_{k\ge0}e_k(\mathcal A)z^k,\\
 E(z)
-=E(\mathbf x;z),
-\qquad
+&=E(\mathbf x;z)
+=\sum_{k\ge0}e_kz^k,\\
 D(z)
-=E(z)-zE'(z)
+&=E(z)-zE'(z)
 =1-\sum_{k\ge 2}(k-1)e_k z^k.
+\end{aligned}
 \end{equation}
-For paths with endpoint colors~$i,j$,
-let the series~$R_{ij}(z)$ count proper colorings
-with a factor~$zx_k$ for each internal vertex of color~$k$
-and no weight for the endpoints.
-The constant term is one for distinct colors and zero for equal colors.
-Throughout this derivation $\delta_{ij}$ denotes the Kronecker delta.
+For fixed colors~$i,j$, let $R_{ij}(z)$ be the generating function for
+proper colorings of paths with any number of internal vertices and
+endpoint colors~$i,j$, in that order.
+Each internal vertex of color~$c$ contributes a factor~$zx_c$,
+and the endpoints carry no weight.
 
-We apply the substitution for Smirnov words
-of \citet[Ex.~III.24]{FS09B}.
-It replaces the weight of each letter~$k$ in unrestricted words
-by $y_k=zx_k/(1+zx_k)$ to count words with unequal consecutive letters.
-Compressing constant runs preserves the first and last letters.
-Unrestricted words with these letters fixed comprise the one-letter word
-when $i=j$ and all words with an arbitrary string between the two letters.
-Thus the path series of \citet[Prop.~5.3]{Sta95} gives
+A path with no internal vertices contributes $1-\delta_{ij}$, where $\delta_{ij}$ is the
+Kronecker delta. Otherwise, conditioning on the color \(c\ne i\) of the first internal vertex gives
 \[
-z^2 x_i x_j R_{ij}(z)
-=\delta_{ij}(y_i-zx_i)+\frac{y_i y_j}{1-\sum_k y_k}
-=\delta_{ij}(y_i-zx_i)+y_i y_j\frac{E(z)}{D(z)}.
+R_{ij}(z)=1-\delta_{ij}+z\sum_{c\ne i}x_cR_{cj}(z),
+\qquad
+(1+zx_i)R_{ij}(z)=1-\delta_{ij}+z\sum_c x_cR_{cj}(z).
 \]
-The subtraction removes the one-letter proper word,
-since the two endpoints are distinct vertices.
-
-Write $\mathcal A_{ij}=\mathbf x\setminus\{x_i,x_j\}$.
-Canceling the endpoint weights and using
-$E(z)=(1+zx_i)E(\mathcal A_{ii};z)$ in the diagonal term gives
+Multiply the second identity by $x_i/(1+zx_i)$ and sum over~$i$.
+Since $\sum_i x_i/(1+zx_i)=E'(z)/E(z)$, we obtain
 \[
-Q_{ij}(z)
-:=D(z)R_{ij}(z)
-=\begin{dcases*}
-E(\mathcal A_{ij};z),& if $i\ne j$,
+\left(1-z\frac{E'(z)}{E(z)}\right)\sum_i x_iR_{ij}(z)
+=\frac{E'(z)}{E(z)}-\frac{x_j}{1+zx_j}.
+\]
+Solving for the sum and substituting it into the recurrence gives
+\[
+\sum_i x_iR_{ij}(z)
+=\frac{E'(z)-x_jE(z)/(1+zx_j)}{D(z)},
+\qquad
+R_{ij}(z)
+=\frac{E(z)}{(1+zx_i)(1+zx_j)D(z)}
+-\frac{\delta_{ij}}{1+zx_i}.
+\]
+
+Let $\mathcal A_{ij}=\mathbf x\setminus\{x_i,x_j\}$, so that
+$\mathcal A_{ii}$ omits only $x_i$. We can then rewrite the path
+generating function as
+\[
+D(z)R_{ij}(z)=
+\begin{dcases*}
+E(\mathcal A_{ij};z)=\sum_{k\ge0}e_k(\mathcal A_{ij})z^k,& if $i\ne j$,
 \\
-zE'(\mathcal A_{ii};z),& if $i=j$.
+zE'(\mathcal A_{ii};z)=\sum_{k\ge1}k e_k(\mathcal A_{ii})z^k,& if $i=j$.
 \end{dcases*}
 \]
-Indeed,
-the diagonal numerator is
-$(E(\mathcal A_{ii};z)-D(z))/(1+zx_i)$,
-and the product rule gives the stated derivative.
+For $i=j$, the identity follows from
+\(E'(\mathcal A_{ii};z)
+=\frac{d}{dz}\left(\frac{E(z)}{1+zx_i}\right)\).
 
-For the arm vector $\mathbf v=(v_1,v_2,v_3)=(r,s,t)$,
-put $n=\abs{\mathbf v}+2=r+s+t+2$.
-We use the variables $\mathbf z=(z_1,z_2,z_3)=(u,v,w)$
-and the monomial $\mathbf z^{\mathbf v}=u^r v^s w^t$.
-Define the numerator by
-\begin{equation}
-\label{eq:numerator-series}
-N=N(u,v,w)
-=\sum_{i,j=1}^m x_i x_j\prod_{\ell=1}^3 Q_{ij}(z_\ell),
-\qquad
-N_{\mathbf v}
-=[\mathbf z^{\mathbf v}]N.
-\end{equation}
-Counting each endpoint weight once when we join the paths gives
+For fixed endpoint colors $i,j$, the three arms are independent, so
+their contributions multiply. Including the endpoint weight $x_i x_j$
+and summing over the endpoint colors gives
+\[
+\sum_{r,s,t\ge0}X_{\Theta(r+1,\,s+1,\,t+1)}u^rv^sw^t
+=\sum_{i,j\ge1}x_ix_j\prod_{\ell=1}^3R_{ij}(z_\ell).
+\]
+Taking the common denominator $D(u)D(v)D(w)$ gives
 \begin{equation}
 \label{eq:theta-kernel}
 \sum_{r,s,t\ge 0}X_{\Theta(r+1,\,s+1,\,t+1)}u^r v^s w^t
-=\frac{N}{D(u)D(v)D(w)}.
+=\frac{N(u,v,w)}{D(u)D(v)D(w)},
 \end{equation}
-When $t=0$, the third arm is a single edge.
-Setting $w=0$ in \cref{eq:theta-kernel} selects precisely these terms.
-Multiplying by $uv$ then makes the exponents count edges on the other two arms,
-recovering the cycle-chord series of \citet[Thm.~4.1]{WW23-JAC}.
-For arbitrary $r,s,t\ge0$, extracting the coefficient of $u^rv^sw^t$
-in \cref{eq:numerator-series} gives
+where
+\begin{equation}
+\label{eq:numerator-series}
+N=N(u,v,w)
+:=\sum_{i,j\ge1} x_i x_j\prod_{\ell=1}^3
+\bigl(D(z_\ell)R_{ij}(z_\ell)\bigr).
+\end{equation}
+Using the two expansions above to extract the coefficient of
+$\mathbf z^{\mathbf v}$ in \cref{eq:numerator-series}, we obtain
 \begin{equation}
 \label{eq:N-alphabet}
-N_{\mathbf v}
-=\sum_{i\ne j}x_i x_j\,e_{\mathbf v}(\mathcal A_{ij})
-+rst\sum_i x_i^2\,e_{\mathbf v}(\mathcal A_{ii}).
+[\mathbf z^{\mathbf v}]N
+=\sum_{i\ne j}x_i x_j\prod_{\ell=1}^3e_{v_\ell}(\mathcal A_{ij})
++rst\sum_i x_i^2\prod_{\ell=1}^3e_{v_\ell}(\mathcal A_{ii}).
 \end{equation}
-These formulas are compatible with setting the last variable~$x_m$ to zero
-and hence hold as symmetric-function identities.
-
-
-
-\subsection{Support of the numerator}
-\label{sec:support}
-The same clique construction gives all the vanishing conditions we need.
-
+The following expansions express the deleted-alphabet terms in the
+ordinary elementary functions.
 \begin{lemma}
-\label{lem:support}
-Suppose the arms satisfy $r\ge s\ge t$.
-If $[e_\lambda]N_{\mathbf v}\ne 0$,
-then the partition~$\lambda$ satisfies
+\label{lem:deleted-alphabet}
+For $k\ge0$,
 \[
-\ell(\lambda)\le 3,\qquad
-\lambda_1\ge r+1,\qquad
-\lambda_1+\lambda_2\ge n-t,
+\begin{aligned}
+e_k(\mathcal A_{ij})
+&=\sum_{\substack{a,b\ge0\\a+b\le k}}
+(-1)^{a+b}x_i^a x_j^b e_{k-a-b},
+&&i\ne j,\\
+e_k(\mathcal A_{ii})
+&=\sum_{a=0}^k(-1)^a x_i^a e_{k-a}.
+\end{aligned}
 \]
-where a missing second part is zero.
-In particular,
-a cubic term with parts $a\ge b\ge c$ requires $c\le t$ and $r<a$.
 \end{lemma}
 \begin{proof}
-Join each of two new vertices to every vertex of three disjoint cliques
-of sizes~$r,s,t$,
-allowing empty cliques.
-Call the resulting graph~$H_0$
-and add an edge between the new vertices to obtain~$H_1$.
-The colorings with distinct endpoint colors contribute~$X_{H_1}$,
-and those with equal colors contribute $X_{H_0}-X_{H_1}$.
-Each choice of color sets for the cliques has $r!s!t!$ assignments,
-so \cref{eq:N-alphabet} gives
+Extract coefficients of $z^k$ from
 \[
-r!s!t!\,N_{\mathbf v}
-=X_{H_1}+rst(X_{H_0}-X_{H_1}).
+E(\mathcal A_{ij};z)
+=\frac{E(z)}{(1+zx_i)(1+zx_j)}
+\quad(i\ne j),\qquad
+E(\mathcal A_{ii};z)=\frac{E(z)}{1+zx_i},
 \]
-In either graph a stable set lies among the new vertices
-or meets each clique in at most one vertex and avoids both new vertices.
-Moreover,
-adjoining a different new vertex to each of the two largest cliques
-gives disjoint cliques of sizes~$r+1$ and~$s+1$.
-Apply \citet[Lem.~2.10]{ST26} to each graph
-with the independence bound for one set
-and the clique bounds for one and two sets.
-The three inequalities follow since $r+s+2=n-t$.
+using $(1+zx)^{-1}=\sum_{a\ge0}(-1)^a x^az^a$.
 \end{proof}
 
-
-
-\subsection{Derivation of the coefficient identities}
+\subsection{Expansion in elementary functions and power sums}
 \label{sec:coefficient-identities}
-For a nonnegative integer triple~$\boldsymbol\eta$,
-define the bounded-composition count
+For $\boldsymbol\eta=(\eta_1,\eta_2,\eta_3)\in\mathbb Z_{\ge0}^3$,
+write $\abs{\boldsymbol\eta}=\eta_1+\eta_2+\eta_3$.
+First consider the terms with $i\ne j$ in \cref{eq:N-alphabet}.
+Applying \cref{lem:deleted-alphabet} to each of the three factors gives
+\[
+\prod_{\ell=1}^3e_{v_\ell}(\mathcal A_{ij})
+=\sum_{0\le\boldsymbol\eta\le\mathbf v}
+(-1)^{\abs{\boldsymbol\eta}}\prod_{\ell=1}^3
+\left(e_{v_\ell-\eta_\ell}\sum_{\alpha_\ell=0}^{\eta_\ell}
+x_i^{\alpha_\ell}x_j^{\eta_\ell-\alpha_\ell}\right).
+\]
+
+For fixed $\boldsymbol\eta$, each choice of $\alpha_1,\alpha_2,\alpha_3$
+gives the monomial $x_i^h x_j^{\abs{\boldsymbol\eta}-h}$,
+where $h=\alpha_1+\alpha_2+\alpha_3$. Collecting like terms gives
+\[
+\prod_{\ell=1}^3\left(\sum_{\alpha_\ell=0}^{\eta_\ell}
+x_i^{\alpha_\ell}x_j^{\eta_\ell-\alpha_\ell}\right)
+=\sum_{h=0}^{\abs{\boldsymbol\eta}}B_h(\boldsymbol\eta)x_i^h x_j^{\abs{\boldsymbol\eta}-h},
+\]
+where
+\[
+B_h(\boldsymbol\eta):=\#\{\boldsymbol\alpha\in\mathbb Z_{\ge0}^3\colon
+\boldsymbol\alpha\le\boldsymbol\eta,\ \abs{\boldsymbol\alpha}=h\}.
+\]
+Setting $x_i=\xi$ and $x_j=1$ in the product identity and extracting
+the coefficient of $\xi^h$ gives
 \begin{equation}
 \label{eq:bounded-composition-definition}
-B_j(\boldsymbol\eta)
-=[\xi^j]\prod_{i=1}^3(1+\xi+\dots+\xi^{\eta_i})
-=\#\{\boldsymbol\alpha\in\mathbb Z_{\ge 0}^3\colon
-\boldsymbol\alpha\le\boldsymbol\eta,\ \abs{\boldsymbol\alpha}=j\}.
+B_h(\boldsymbol\eta)=[\xi^h]\prod_{\ell=1}^3(1+\xi+\dots+\xi^{\eta_\ell}).
 \end{equation}
-Vector inequalities are coordinatewise,
-and the size of a nonnegative vector is its coordinate sum.
-We also write $B_j(r,s,t)$ for $B_j(\mathbf v)$.
-The product is palindromic,
-so we have
-\begin{equation}
-\label{eq:bounded-composition-symmetry}
-B_j(\boldsymbol\eta)
-=B_{\abs{\boldsymbol\eta}-j}(\boldsymbol\eta).
-\end{equation}
-With the conventions
+We also write $B_h(r,s,t)$ for $B_h(\mathbf v)$.
+Since the product in \cref{eq:bounded-composition-definition} is palindromic,
+$B_h(\boldsymbol\eta)=B_{\abs{\boldsymbol\eta}-h}(\boldsymbol\eta)$.
+Evaluating the same product at $\xi=1$ gives
+\[
+\sum_{h=0}^{\abs{\boldsymbol\eta}}B_h(\boldsymbol\eta)
+=\prod_{\ell=1}^3(\eta_\ell+1).
+\]
+For an integer~$x$, let $\tau(x)$ count the triples of nonnegative
+integers with sum~$x-1$. By stars and bars,
 \begin{equation}
 \label{eq:triangular-count}
 \tau(x)
-=\frac{x(x+1)}2,
-\qquad
-\tau_+(x)
-=\tau(\max\{x,0\}),
+=\begin{cases}
+\displaystyle\binom{x+1}{2},& x\ge1,\\
+0,& x\le0.
+\end{cases}
 \end{equation}
-inclusion--exclusion as in \citet[Eq.~(2.7)]{Sta11B}
-on the three violations $\alpha_i\ge\eta_i+1$ gives
+For $0\le h\le\abs{\boldsymbol\eta}$, the three violations
+$\alpha_i\ge\eta_i+1$ cannot occur simultaneously.
+Thus inclusion--exclusion as in \citet[Eq.~(2.7)]{Sta11B} gives
 \begin{equation}
 \label{eq:bounded-compositions}
-B_{k-1}(\boldsymbol\eta)
-=\sum_{J\subseteq\{1,2,3\}}(-1)^{\abs{J}}
-\tau_+\brk3{k-\sum_{i\in J}(\eta_i+1)}.
+B_h(\boldsymbol\eta)
+=\tau(h+1)-\sum_{i=1}^3\tau(h-\eta_i)
++\sum_{1\le i<k\le3}\tau(h-\eta_i-\eta_k-1).
 \end{equation}
-For the original arm vector~$\mathbf v$,
-define
+Combining \cref{eq:N-alphabet} and \cref{lem:deleted-alphabet}
+with the definition of $B_h(\boldsymbol\eta)$, we obtain
+\[
+\begin{aligned}
+{}[\mathbf z^{\mathbf v}]N
+={}&\sum_{0\le\boldsymbol\eta\le\mathbf v}
+(-1)^{\abs{\boldsymbol\eta}}\prod_{\ell=1}^3 e_{v_\ell-\eta_\ell}
+\Biggl(
+\sum_{h=0}^{\abs{\boldsymbol\eta}}B_h(\boldsymbol\eta)
+\sum_{i\ne j}x_i^{h+1}
+x_j^{\abs{\boldsymbol\eta}-h+1}
++rst\sum_i x_i^{\abs{\boldsymbol\eta}+2}
+\Biggr).
+\end{aligned}
+\]
+We use the identity
+\[
+\sum_{i\ne j}x_i^{h+1}x_j^{\abs{\boldsymbol\eta}-h+1}
+=p_{h+1}p_{\abs{\boldsymbol\eta}-h+1}-p_{\abs{\boldsymbol\eta}+2}
+\]
+and define
 \begin{equation}
 \label{eq:shifted-arm-factor}
 A_{\mathbf v}(\boldsymbol\eta)
-=\prod_{i=1}^3(\eta_i+1)-rst,
+:=\prod_{i=1}^3(\eta_i+1)-rst,
 \qquad
 A
 =A_{\mathbf v}(\mathbf v)
 =rs+rt+st+r+s+t+1.
 \end{equation}
-The subtracted product~$rst$ stays fixed when we shift the argument.
-
-\begin{theorem}
-\label{thm:numerator-power-sum}
-The numerator has the expansion
-\[
-N_{\mathbf v}
+Thus
+\begin{equation}
+\label{eq:numerator-power-sum}
+[\mathbf z^{\mathbf v}]N
 =\sum_{0\le\boldsymbol\eta\le\mathbf v}
  (-1)^{\abs{\boldsymbol\eta}}
- e_{\mathbf v-\boldsymbol\eta}
+ \prod_{\ell=1}^3 e_{v_\ell-\eta_\ell}
  \brk3{
  \sum_{h=0}^{\abs{\boldsymbol\eta}}
  B_h(\boldsymbol\eta)
  p_{h+1}p_{\abs{\boldsymbol\eta}-h+1}
- -A_{\mathbf v}(\boldsymbol\eta)p_{\abs{\boldsymbol\eta}+2}},
-\]
- where $e_{\mathbf v-\boldsymbol\eta}
- =\prod_{i=1}^3e_{v_i-\eta_i}$.
-\end{theorem}
-\begin{proof}
-Put $L_i=\prod_{\ell=1}^3(1+z_\ell x_i)^{-1}$.
-In \cref{eq:N-alphabet} each deleted color contributes one such factor.
-Completing the sum over distinct colors to a square gives
-\[
-N_{\mathbf v}
-=[\mathbf z^{\mathbf v}]\brk3{\prod_{\ell=1}^3 E(z_\ell)}
-\brk3{\brk2{\sum_i x_i L_i}^2-\sum_i x_i^2 L_i^2
-+rst\sum_i x_i^2 L_i}.
-\]
-In the square,
-split the exponent vector~$\boldsymbol\eta$ between the two factors.
-There are $B_h(\boldsymbol\eta)$ splits in which the first factor
-receives total degree~$h$,
-each giving $(-1)^{\abs{\boldsymbol\eta}}p_{h+1}p_{\abs{\boldsymbol\eta}-h+1}$
-by geometric expansion.
-On the diagonal all $\prod_\ell(\eta_\ell+1)$ splits
-give the same power sum~$p_M$ with this sign.
-The last term restores $rst$ copies,
-which gives the factor~$-A_{\mathbf v}(\boldsymbol\eta)$.
-\end{proof}
-
-The linear coefficient is already determined by
-\citet[Thm.~3.1, Eqs.~(2.1) and~(2.2)]{CHW26}.
-Order the path lengths so that $\alpha\ge\beta\ge\gamma$.
-For the one-part composition $I=(n)$,
-their weight is $w_I=n$ and their two summands are
-\[
-d_I=(\beta-1)(\gamma-1),
-\qquad
-\Delta_I(\beta+\gamma-1)=\alpha(\beta+\gamma-1).
-\]
-The sum of these two quantities is $A$.
-Every nonconstant term in the reciprocal denominators
-in \cref{eq:theta-kernel} increases elementary length,
-so the linear term is unchanged and we obtain
-\begin{equation}
-\label{eq:N1}
-[e_n]N_{\mathbf v}
-=[e_n]X_{\Theta(\alpha,\beta,\gamma)}
-=nA.
+ -A_{\mathbf v}(\boldsymbol\eta)p_{\abs{\boldsymbol\eta}+2}}.
 \end{equation}
 
-For the higher coefficients the arm indices range over $\{1,2,3\}$,
-and the vector~$\mathbf e_i$ is the $i$th coordinate unit vector.
-We omit terms with a negative shifted coordinate.
+\subsection{Support and elementary coefficients of the numerator}
+\label{sec:support}
+We use \cref{eq:N-alphabet} to derive three restrictions on the support of the numerator.
+
+\begin{lemma}
+\label{lem:support}
+Suppose the arms satisfy $r\ge s\ge t$.
+If $[e_\lambda][\mathbf z^{\mathbf v}]N\ne 0$, then
+\[
+\ell(\lambda)\le 3,\qquad
+\lambda_1>r,\qquad
+\lambda_3\le t.
+\]
+\end{lemma}
+\begin{proof}
+To interpret the two sums in \cref{eq:N-alphabet} in terms of chromatic
+symmetric functions, consider three disjoint cliques of sizes~$r,s,t$,
+allowing empty cliques. Join each of two new vertices $x,y$ to every
+vertex of these cliques. Denote the resulting graph by $H_0$ and let
+$H_1=H_0+xy$.
+
+Fix colors $i,j$ at $x,y$, respectively. Thus the chromatic symmetric functions of $H_1$ and $H_0$ are, respectively,
+\[
+X_{H_1}=r!s!t!\sum_{i\ne j}x_ix_j\prod_{\ell=1}^3e_{v_\ell}(\mathcal A_{ij}),
+\qquad
+X_{H_0}=r!s!t!\sum_{i,j}x_ix_j\prod_{\ell=1}^3e_{v_\ell}(\mathcal A_{ij}).
+\]
+Since $X_{H_0}-X_{H_1}$ accounts for the colorings in which $x$ and $y$
+receive the same color, \cref{eq:N-alphabet} gives
+\[
+r!s!t!\,[\mathbf z^{\mathbf v}]N
+=X_{H_1}+rst(X_{H_0}-X_{H_1})
+=rstX_{H_0}+(1-rst)X_{H_1}.
+\]
+Hence if $[e_\lambda][\mathbf z^{\mathbf v}]N\ne0$, then $[e_\lambda]X_{H_i}\ne0$
+for some $i\in\{0,1\}$.
+The generalized Alpha--Omega Lemma of \citet[Lem.~2.10]{ST26}
+with $k=1$ gives
+\[
+\ell(\lambda)=\lambda'_1\le\alpha(H_i)\le3,
+\qquad
+\lambda_1\ge\omega(H_i)\ge r+1.
+\]
+with $k=2$ gives
+\[
+n-t=r+s+2\le\omega_2(H_i)\le\lambda_1+\lambda_2=n-\lambda_3,
+\]
+so $\lambda_3\le t$.
+\end{proof}
 
 \begin{proposition}
 \label{prop:numerator-elementary-coefficients}
-For positive parts~$p,q$ with $p+q=n$,
-we have
+The linear coefficient is
+\begin{equation}
+\label{eq:N1}
+[e_n]_{\lab}[\mathbf z^{\mathbf v}]N=nA.
+\end{equation}
+For $p\ge q\ge1$ with $p+q=r+s+t+2$, we have
 \begin{equation}
 \label{eq:N2}
-[e_p e_q]_{\lab}N_{\mathbf v}
-=2pqB_{p-1}(\mathbf v)-nA
-+q\sum_i A_{\mathbf v}(\mathbf v-p\mathbf e_i)
-+p\sum_i A_{\mathbf v}(\mathbf v-q\mathbf e_i).
+[e_p e_q]_{\lab}[\mathbf z^{\mathbf v}]N
+=2pqB_{q-1}(\mathbf v)-nA
++q\sum_{i:v_i\ge p} A_{\mathbf v}(\mathbf v-p\epsilon_i)
++p\sum_{i:v_i\ge q} A_{\mathbf v}(\mathbf v-q\epsilon_i).
 \end{equation}
-For a partition $\lambda=(a,b,c)\vdash n$ with parts labeled by position,
-we have
-\begin{align}
+For $a\ge b\ge c\ge1$ with $a+b+c=r+s+t+2$, we have
+\begin{equation}
 \label{eq:N3}
-[e_a e_b e_c]_{\lab}N_{\mathbf v}
-&=2nA-2\sum_{k=1}^3\lambda_k(n-\lambda_k)B_{\lambda_k-1}(\mathbf v)\nonumber
-\\
-&\quad+\sum_{k=1}^3\sum_i
-\brk1{2\lambda_j\lambda_\ell B_{\lambda_j-1}(\mathbf v-\lambda_k\mathbf e_i)
--(\lambda_j+\lambda_\ell)A_{\mathbf v}(\mathbf v-\lambda_k\mathbf e_i)}
-\\
-&\quad+\sum_{k=1}^3\lambda_k\sum_{i\ne h}
-A_{\mathbf v}(\mathbf v-\lambda_j\mathbf e_i-\lambda_\ell\mathbf e_h),\nonumber
-\end{align}
-where the labels~$j,\ell$ are the two other labels in either order.
+\begin{aligned}
+&[e_a e_b e_c]_{\lab}[\mathbf z^{\mathbf v}]N\\
+&\quad=2nA-2\sum_{\mathrm{cyc}(a,b,c)} a(b+c)B_{a-1}(\mathbf v)\\
+&\qquad+\sum_{\mathrm{cyc}(a,b,c)}\sum_{i:v_i\ge a}
+\bigl(2bc B_{b-1}(\mathbf v-a\epsilon_i)
+-(b+c)A_{\mathbf v}(\mathbf v-a\epsilon_i)\bigr)\\
+&\qquad+\sum_{\mathrm{cyc}(a,b,c)} a\sum_{\substack{i\ne j\\v_i\ge b,\ v_j\ge c}}
+A_{\mathbf v}(\mathbf v-b\epsilon_i-c\epsilon_j).
+\end{aligned}
+\end{equation}
+Where $\epsilon_i$ denote the $i$-th standard unit vector in $\mathbb Z^3$. The cyclic sum runs over $(a,b,c),(b,c,a),(c,a,b)$, counting all three
+rotations even when some parts are equal.
 \end{proposition}
 \begin{proof}
-For a list~$\lambda$ of labeled parts, the Girard--Waring formula in
-\citet[Eq.~(8)]{Gou99}
-with $a_j=(-1)^j e_j$ reads
+For any partition $\lambda$, the Girard--Waring formula
+(see \cite[Eq.~(8)]{Gou99} or \cite[Ch.~I, \S2, Ex.~20 and Eq.~(2.13)]{Mac95B})
+gives, in labeled notation,
 \begin{equation}
 \label{eq:labeled-power-sum-coefficient}
 [e_\lambda]_{\lab}p_{\abs{\lambda}}
 =(-1)^{\abs{\lambda}-\ell(\lambda)}
 \abs{\lambda}\bigl(\ell(\lambda)-1\bigr)!.
 \end{equation}
-The same identity follows from
-\citet[Ch.~I, \S2, Ex.~20 and Eq.~(2.13)]{Mac95B}.
-Labeling means that a coefficient in a product is obtained
-by distributing the labels among its factors.
-Indeed,
-the multiplicity factorials count exactly the choices of equal occurrences.
+Since the power sums in \cref{eq:numerator-power-sum} have positive degree,
+at least one factor of $e_\lambda$ must come from their elementary expansions.
+Each factor $e_k$ arising from $e_{v_i-\eta_i}$ forces $\eta_i=v_i-k$.
 
-Fix a summand in \cref{thm:numerator-power-sum} and let $\lambda$ list
-the parts assigned to the expression in parentheses.
-Then $\abs{\lambda}=\abs{\boldsymbol\eta}+2$, so at least one part is assigned to it.
-Including the outer sign $(-1)^{\abs{\boldsymbol\eta}}$,
-the single power sum contributes
-\[
-(-1)^{\ell(\lambda)+1}\abs{\lambda}\bigl(\ell(\lambda)-1\bigr)!
-A_{\mathbf v}(\boldsymbol\eta)
-\]
-by \cref{eq:labeled-power-sum-coefficient}.
-The product of two power sums requires two nonempty groups of labels.
-For two parts $p,q$, the two orders give a total of
-$2pqB_{p-1}(\boldsymbol\eta)$ by \cref{eq:bounded-composition-symmetry}.
-For three parts, either factor can receive the singleton~$\lambda_k$.
-The factor receiving the other two parts introduces a minus sign,
-so the total contribution from the products is
-\[
--2\sum_{k=1}^3\lambda_k(\abs{\lambda}-\lambda_k)
-B_{\lambda_k-1}(\boldsymbol\eta).
-\]
+For a single part $n$, only the term involving $p_n$ with
+$\boldsymbol\eta=\mathbf v$ contributes. Thus
+\cref{eq:labeled-power-sum-coefficient} gives \cref{eq:N1}.
 
-Each remaining label goes to a distinct factor of $e_{\mathbf v-\boldsymbol\eta}$.
-Assigning a part of size~$k$ to arm~$i$ forces $\eta_i=v_i-k$.
-Hence the three groups in \cref{eq:N3} correspond to assigning
-zero, one, or two labels to arms.
-For a pair only the first two possibilities occur,
-giving \cref{eq:N2}.
+For two parts $p,q$, if $\boldsymbol\eta=\mathbf v$, then
+\cref{eq:labeled-power-sum-coefficient} and the symmetry of $B_h$ give
+\[
+pq\bigl(B_{p-1}(\mathbf v)+B_{q-1}(\mathbf v)\bigr)-nA
+=2pqB_{q-1}(\mathbf v)-nA.
+\]
+If $e_{v_i-\eta_i}$ supplies $e_p$, then $\boldsymbol\eta=\mathbf v-p\epsilon_i$
+and the power sums must supply $e_q$, giving $qA_{\mathbf v}(\boldsymbol\eta)$.
+Similarly, if $\boldsymbol\eta=\mathbf v-q\epsilon_i$, the power sums
+must supply $e_p$, giving $pA_{\mathbf v}(\boldsymbol\eta)$.
+Combining these cases gives \cref{eq:N2}.
+
+For three parts $a,b,c$, if $\boldsymbol\eta=\mathbf v$, then
+\cref{eq:labeled-power-sum-coefficient} and the symmetry of $B_h$ give
+\[
+2nA-2\sum_{\mathrm{cyc}(a,b,c)}a(b+c)B_{a-1}(\mathbf v).
+\]
+If $\boldsymbol\eta=\mathbf v-a\epsilon_i$, then $\prod_{\ell=1}^3 e_{v_\ell-\eta_\ell}$
+supplies $e_a$ and the power sums must supply $e_be_c$, giving
+$2bcB_{b-1}(\boldsymbol\eta)-(b+c)A_{\mathbf v}(\boldsymbol\eta)$.
+If $\boldsymbol\eta=\mathbf v-b\epsilon_i-c\epsilon_j$ with $i\ne j$,
+then $\prod_{\ell=1}^3 e_{v_\ell-\eta_\ell}$ supplies $e_be_c$ and the power sums
+must supply $e_a$, giving $aA_{\mathbf v}(\boldsymbol\eta)$.
+In the last two cases, the same arguments apply to the cyclic permutations
+$(b,c,a)$ and $(c,a,b)$. Summing over all three rotations and the
+admissible indices gives \cref{eq:N3}.
 \end{proof}
-
 
 
 
 \section{Allocating the linear and quadratic coefficients}
 \label{sec:allocation}
-By \cref{lem:support} we can write $N=N_1+N_2+N_3$,
-where the component~$N_d$ collects the terms of elementary length~$d$.
-The subscript~$\mathbf v$ in $N_{\mathbf v}$ still selects an arm coefficient.
-For each arm~$i$ put
+By \cref{lem:support}, we have $N=N_1+N_2+N_3$,
+where $N_d$ collects the terms indexed by partitions
+of length~$d$.
+For such a partition~$\lambda$, write
+$N_d^{\lab}=[e_\lambda]_{\lab}[\mathbf z^{\mathbf v}]N$.
+By \cref{eq:N1}, $N_1^{\lab}=nA>0$, so $N_1$ is $e$-positive.
+Our idea is to use the positive coefficients of $N_1$ to offset
+possible negative coefficients in $N_2$, and then proceed similarly for $N_3$.
+
+For $i\in\{1,2,3\}$, put
 \[
 U_i
 =1-D(z_i)
 =\sum_{k\ge 2}(k-1)e_k z_i^k.
 \]
-To \emph{allocate} a series~$P$ to arm~$i$,
-write $P=D(z_i)P+U_i P$.
-The first term cancels one denominator in \cref{eq:theta-kernel},
-and the second has one more elementary factor.
-We apply this operation twice.
+Since $U_i$ is $e$-positive, we have
+\[
+\frac{1}{D(z_i)}=\frac{1}{1-U_i}=\sum_{m\ge0}U_i^m\ge0.
+\]
 
+Our goal is to construct nonnegative linear series $P_i^{(1)}$ and
+nonnegative quadratic series $P_i^{(2)}$ satisfying
+\[
+\begin{aligned}
+N_1&=\sum_{i=1}^3 P_i^{(1)}, & C_2&:=N_2+\sum_{i=1}^3 U_iP_i^{(1)},\\
+C_2&=\sum_{i=1}^3 P_i^{(2)}, & C_3&:=N_3+\sum_{i=1}^3 U_iP_i^{(2)}.
+\end{aligned}
+\]
+For $d=1,2$, we \emph{allocate} $P_i^{(d)}$ to arm~$i$ by writing
+$P_i^{(d)}=D(z_i)P_i^{(d)}+U_iP_i^{(d)}$.
+The first term cancels the factor $D(z_i)$ in the denominator of
+\cref{eq:theta-kernel}, while the second contributes to $C_{d+1}$.
 
+For $v_i\ge k$, removing a part $k$ from arm~$i$
+means choosing $(k-1)e_kz_i^k$ from $U_i$.
+Then $P_i^{(d)}$ must supply the remaining parts
+at $\mathbf z^{\mathbf v-k\epsilon_i}$.
 
-\subsection{From linear to quadratic terms}
-\label{sec:linear-allocation}
-For each permutation $(i,j,h)$ of $(1,2,3)$,
+For the first allocation, let $(i,j,h)$ be a permutation of $(1,2,3)$ and
 define the linear series~$P_i^{(1)}$ by
 \begin{equation}
 \label{eq:linear-allocation-coefficient}
 [\mathbf z^{\mathbf v}]P_i^{(1)}
 =ne_n\brk2{v_j v_h+\frac{v_j+v_h}{2}+\frac13}.
 \end{equation}
-The three polynomials in parentheses sum to~$A$,
-since each product occurs once and each linear term occurs twice with weight~$1/2$.
-Thus \cref{eq:N1} gives $\sum_i P_i^{(1)}=N_1$ with nonnegative summands.
-The \emph{quadratic residual} is
-\[
-C_2
-=N_2+\sum_i U_i P_i^{(1)}.
-\]
-For parts $1\le p\le q$ with $p+q=n$,
-write $C_2(\mathbf v;p,q)$ for the ordinary coefficient of
-$\mathbf z^{\mathbf v}e_p e_q$ in~$C_2$
-and $C_2^{\lab}(\mathbf v;p,q)$ for its labeled coefficient.
-The latter is twice the former when $p=q$.
+Summing over $i$ gives $nA e_n=[\mathbf z^{\mathbf v}]N_1$,
+so $\sum_i P_i^{(1)}=N_1$.
+
+For $p\ge q\ge1$ with $p+q=n$, write
+$C_2^{\lab}:=[e_p e_q]_{\lab}[\mathbf z^{\mathbf v}]C_2$.
+Summing over the removals of $p$ and $q$ gives
+\begin{equation}
+\label{eq:quadratic-incoming}
+C_2^{\lab}=N_2^{\lab}
++\sum_{(k,\ell)=(p,q),(q,p)}(k-1)\sum_{i:v_i\ge k}
+[e_\ell][\mathbf z^{\mathbf v-k\epsilon_i}]P_i^{(1)}.
+\end{equation}
+
+For the second allocation, we distribute each quadratic coefficient of
+$C_2$ among the three arms. We call arm~$i$ \emph{deficient} if $v_i<q$
+and put $J=\{i:v_i<q\}$. If $J\ne\varnothing$, we divide the coefficient
+equally among the deficient arms. Otherwise, the polynomial $\Pi$ below
+determines each arm's share. Thus we define
+\begin{equation}
+\label{eq:equal-sharing}
+[e_p e_q]_{\lab}[\mathbf z^{\mathbf v}]P_i^{(2)}
+=\begin{dcases*}
+\Pi(p,q;v_j,v_h),& if $J=\varnothing$,\\
+C_2^{\lab}/\abs{J},& if $i\in J$,\\
+0,& otherwise,
+\end{dcases*}
+\end{equation}
+where $j,h$ index the other two arms and
+\begin{align}
+\label{eq:Pi}
+H(p,q)&=p(q^3+2q^2-6q+3)+(q-1)(q^2-5q+4),\nonumber\\
+\Pi(p,q;y,z)&=(p-2q+1)yz-\frac{q-1}{2}(y+z)^2+\frac{H(p,q)}3.
+\end{align}
+
+Now fix $a\ge b\ge c\ge1$ with $a+b+c=n$.
+Write $C_3^{\lab}:=[e_a e_b e_c]_{\lab}[\mathbf z^{\mathbf v}]C_3$.
+Summing over the removals of $a$, $b$ and $c$ gives
+\begin{equation}
+\label{eq:cubic-incoming}
+C_3^{\lab}=N_3^{\lab}
++\sum_{\mathrm{cyc}(a,b,c)}(a-1)\sum_{i:v_i\ge a}
+[e_b e_c]_{\lab}[\mathbf z^{\mathbf v-a\epsilon_i}]P_i^{(2)}.
+\end{equation}
+For each summand, apply \cref{eq:equal-sharing} to the remaining two
+parts in decreasing order and the arm vector $\mathbf v-a\epsilon_i$.
+
+In \cref{sec:quadratic}, we prove that $C_2=\sum_i P_i^{(2)}$
+and $P_i^{(2)}\ge0$ for each $i$.
+In \cref{sec:raw}, we prove that $C_3\ge0$.
+
+\section{Nonnegativity of the quadratic coefficients and their allocations}
+\label{sec:quadratic}
+Let $(p,q)\vdash n$. By symmetry, we may assume $r\ge s\ge t$.
+We write $C_2^{\lab}(\mathbf v;p,q)$ for $C_2^{\lab}$ to make its parameters explicit.
 
 \begin{lemma}
 \label{lem:quadratic-residual-formula}
-With the sum $S_i=\sum_{j\ne i}v_j$,
-we have
+Let $S_i=\sum_{j\ne i}v_j$. Then
 \begin{equation}
 \label{eq:C2}
 \begin{split}
 C_2^{\lab}(\mathbf v;p,q)
-={}&2pqB_{p-1}(\mathbf v)-nA
+={}&2pqB_{q-1}(\mathbf v)-nA
 \\
 &+\sum_{(k,\ell)=(p,q),(q,p)}\ell\sum_{i:v_i\ge k}
 \brk[s]2{(v_i-k+1)(S_i+1)+(k-1)\brk1{\frac{S_i}{2}+\frac13}}.
@@ -705,382 +774,233 @@ C_2^{\lab}(\mathbf v;p,q)
 Both ordered choices are counted when $p=q$.
 \end{lemma}
 \begin{proof}
-If arm~$i$ supplies~$e_k$,
-combine its term in \cref{eq:N2} with
-the term from $(k-1)e_k z_i^k$ in~$U_i$.
-After dividing by~$\ell$,
-the sum is
+In \cref{eq:quadratic-incoming}, fix $(k,\ell)=(p,q)$ or $(q,p)$
+and an index $i$ with $v_i\ge k$.
+Since $\abs{\mathbf v-k\epsilon_i}+2=\ell$,
+\cref{eq:linear-allocation-coefficient} gives the contribution
 \[
-A_{\mathbf v}(\mathbf v-k\mathbf e_i)
-+(k-1)\brk2{v_j v_h+\frac{S_i}{2}+\frac13}.
+(k-1)\ell\brk2{v_jv_h+\frac{S_i}{2}+\frac13},
 \]
-The terms in~$v_j v_h$ cancel,
-leaving the bracket in \cref{eq:C2}.
+where $j,h$ index the other two arms. 
+The corresponding term of $N_2^{\lab}$ in \cref{eq:N2} is
+$\ell A_{\mathbf v}(\mathbf v-k\epsilon_i)$. Adding these two contributions and summing over $i$ and both
+ordered choices of $(k,\ell)$ gives \cref{eq:C2}.
 \end{proof}
-
-
-
-\subsection{From quadratic to cubic terms}
-\label{sec:quadratic-allocation}
-A \emph{quadratic source} consists of the arm vector~$\mathbf v$
-and two parts $1\le p\le q$ with $\abs{\mathbf v}+2=p+q$.
-Call an arm~$i$ \emph{deficient} if $v_i<p$,
-and let $J$ be the set of deficient arms.
-Denote by $Q_i(\mathbf v;p,q)$ the ordinary coefficient assigned to arm~$i$.
-If $J\ne\varnothing$,
-share the coefficient equally among the deficient arms by setting
-\begin{equation}
-\label{eq:equal-sharing}
-Q_i(\mathbf v;p,q)
-=\begin{dcases*}
-C_2(\mathbf v;p,q)/\abs{J},& if $i\in J$,
-\\
-0,& otherwise.
-\end{dcases*}
-\end{equation}
-If $J=\varnothing$,
-use the polynomial
-\begin{align}
-\label{eq:Pi}
-H(p,q)
-&=q(p^3+2p^2-6p+3)+(p-1)(p^2-5p+4),\nonumber
-\\
-\Pi(p,q;y,z)
-&=(q-2p+1)yz-\frac{p-1}{2}(y+z)^2+\frac{H(p,q)}3
-\end{align}
-and set $Q_i(\mathbf v;p,q)=\Pi(p,q;v_j,v_h)$,
-where the indices~$j,h$ specify the other two arms.
-For fixed parts the formula depends only on the other two arms.
-The coefficient of their product is chosen so that after summation
-the terms involving pairwise products cancel those of the cubic numerator
-when all three arms reach the middle part.
-We verify the allocations in \cref{sec:quadratic}.
-
-Let the series~$P_i^{(2)}$ have arm coefficient
-\[
-[\mathbf z^{\mathbf v}]P_i^{(2)}
-=\sum_{\substack{1\le p\le q\\p+q=n}}Q_i(\mathbf v;p,q)e_p e_q.
-\]
-Define the \emph{cubic residual} and the labeled quadratic shares by
-\[
-C_3
-=N_3+\sum_i U_i P_i^{(2)},
-\qquad
-Q_i^{\lab}(\mathbf v;p,q)
-=(p,q)^!Q_i(\mathbf v;p,q).
-\]
-For a \emph{cubic target} consisting of an arm vector~$\mathbf v$
-and a partition $\lambda=(a,b,c)\vdash n$ with parts labeled by position,
-write $N_3^{\lab}$ and $C_3^{\lab}$ for the labeled coefficients
-of $\mathbf z^{\mathbf v}e_a e_b e_c$ in the respective series.
-To obtain a term of $U_i P_i^{(2)}$,
-choose the occurrence of the part supplied by~$U_i$.
-We call this a \emph{removal} from arm~$i$.
-Consequently,
-\begin{equation}
-\label{eq:cubic-incoming}
-C_3^{\lab}
-=N_3^{\lab}
-+\sum_{\alpha=1}^3(\lambda_\alpha-1)
-\sum_{i:v_i\ge\lambda_\alpha}
-Q_i^{\lab}(\mathbf v-\lambda_\alpha\mathbf e_i;
-\lambda\setminus\lambda_\alpha).
-\end{equation}
-We write the two remaining parts as $p\le q$ before applying the rule.
-The identity $\lambda^!=m_k(\lambda)(\lambda\setminus k)^!$
-accounts for repeated parts.
-For instance,
-three equal parts give three choices and a multiplier~$2!$ in each source.
-A singleton removal contributes zero.
-
-\begin{remark}[A source and its target]
-Take the target $\mathbf v=(4,3,2)$ and $(a,b,c)=(6,3,2)$.
-Removing the part~$2$ from the second arm gives the source
-$(4,1,2)$ with parts $(3,6)$.
-Its deficient indices are $J=\{2,3\}$,
-so this removal contributes $C_2((4,1,2);3,6)/2$.
-Removing the part~$3$ from the same arm gives the source
-$(4,0,2)$ with parts $(2,6)$.
-Only the second arm is deficient,
-so the contribution is $2C_2((4,0,2);2,6)$,
-including the multiplier $3-1$ from~$U_2$.
-\end{remark}
-
-\begin{proposition}[Reduction to the cubic residual]
-\label{prop:cubic-reduction}
-If the shares~$Q_i$ are nonnegative and sum to the quadratic residual
-at each source,
-then
-\begin{equation}
-\label{eq:allocation-identity}
-N
-=\sum_i D(z_i)(P_i^{(1)}+P_i^{(2)})+C_3.
-\end{equation}
-Under these hypotheses the inequality $C_3\ge 0$ suffices
-for \cref{thm:main}.
-\end{proposition}
-\begin{proof}
-Use $\sum_i P_i^{(1)}=N_1$ and $\sum_i P_i^{(2)}=C_2$
-in the definitions of the two residuals.
-Dividing \cref{eq:allocation-identity} by $\prod_i D(z_i)$
-then gives a sum of nonnegative series,
-since $D(z_i)^{-1}=\sum_{m\ge 0}U_i^m$.
-This geometric series is locally finite because $U_i$ has positive order.
-Extract the arm coefficient in \cref{eq:theta-kernel}.
-\end{proof}
-
-
-
-
-\section{A lower bound for a quadratic share}
-\label{sec:quadratic}
-Suppose the two arms other than the receiving arm both reach the smaller part.
-Then the receiving arm either gets the entire residual or gets its polynomial share.
-A common lower bound for these two quantities will suffice in both cubic cases
-that need incoming terms.
-For parts $p\le q$ and arm parameters~$r,s$ define
-\begin{equation}
-\label{eq:share-bound}
-\Lambda(p,q)
-=\frac{(p-1)(p-2)^2(q-2)}3,
-\qquad
-W(p,q;r,s)
-=\Pi(p,q;r,s)-\Lambda(p,q).
-\end{equation}
-This choice reduces the coefficient of~$q$ in $H(p,q)-3\Lambda(p,q)$
-to $7(p-1)^2$ while preserving the dependence of the share on~$r,s$.
 
 \begin{proposition}
-\label{prop:quadratic}
-For every quadratic source the shares~$Q_i$ are nonnegative
-and sum to $C_2(\mathbf v;p,q)$.
-For any arm~$i$ such that the other two arms satisfy $v_j,v_h\ge p$,
-we have
+\label{prop:quadratic-allocation}
+We have
 \begin{equation}
-\label[ineq]{ineq:share-bound}
-Q_i(\mathbf v;p,q)\ge W(p,q;v_j,v_h)>0.
+\label{eq:quadratic-sum}
+C_2^{\lab}(\mathbf v;p,q)
+=\sum_{i=1}^3 [e_p e_q]_{\lab}[\mathbf z^{\mathbf v}]P_i^{(2)}\ge0.
 \end{equation}
+Moreover, each summand is nonnegative.
 \end{proposition}
-
-\begin{lemma}
-\label{lem:polynomial-allocation}
-Let $\mathbf v=(r,s,t)$ be the arm vector of a quadratic source
-with $r,s\ge p$. We impose no ordering on the arms here.
-Then $Q_3(\mathbf v;p,q)\ge W(p,q;r,s)>0$.
-If $t\ge p$ as well,
-the three polynomial shares sum to the residual.
-\end{lemma}
 \begin{proof}
-Since $r,s\ge p$, we have $q=r+s+t+2-p\ge p+2$,
-so the parts are distinct.
-Expanding \cref{eq:share-bound} in the nonnegative differences $r-p,s-p$ gives
-\begin{align*}
-6W(p,q;r,s)
-={}&3(p+1)\bigl[(r-p)^2+(s-p)^2\bigr]+6(q-p+2)(r-p)(s-p)
-\\
-&+2(3pt+p^2+p+7)(r+s-2p)
-\\
-&+2(10p^2-14p+7)t+2(p^3-p^2+4p+2)>0.
-\end{align*}
-If $t\ge p$,
-then $Q_3=\Pi=W+\Lambda\ge W$.
-All three arms lie below~$q$,
-and $B_{p-1}=\tau(p)$.
+We first verify the equality in \cref{eq:quadratic-sum}.
+If $J\ne\varnothing$, it follows directly from \cref{eq:equal-sharing},
+since each of the $\abs{J}$ deficient arms receives
+$C_2^{\lab}(\mathbf v;p,q)/\abs{J}$ and the other arms receive zero.
+
+Suppose $J=\varnothing$. By \cref{eq:equal-sharing}, we must show that
+the three values of $\Pi$ sum to $C_2^{\lab}(\mathbf v;p,q)$.
 Using $rs+rt+st=A-n+1$ and $r+s+t=n-2$ in \cref{eq:Pi} gives
 \begin{equation}
 \label{eq:sum-pi}
+\begin{aligned}
 \sum_{j<h}\Pi(p,q;v_j,v_h)
-=(q-p)(A-n+1)-(p-1)(n-2)^2+H(p,q).
+&=(p-q)(A-n+1)-(q-1)(n-2)^2+H(p,q)\\
+&=(p-q)A+pq(q^2-p).
+\end{aligned}
 \end{equation}
-With $n=p+q$, both \cref{eq:C2,eq:sum-pi} reduce to
-\[
-(q-p)A+pq(p^2-q).
-\]
+Since $t\ge q$, we have $p>r$ and
+$B_{q-1}(\mathbf v)=\tau(q)$.
+Thus \cref{eq:C2} reduces to the right-hand side ($\mathrm{RHS}$)
+of \cref{eq:sum-pi}.
 
-Now let $0\le t\le p-1$.
-The third arm gets all of $C_2$.
-In \cref{eq:C2} we have $B_{p-1}=\tau(p)-\tau(p-t-1)$,
-and only the other two arms permit removals of~$p$.
-Keep $p,q$ fixed and use $r+s=p+q-2-t$.
-The coefficient of~$rs$ in the residual is $q-p$,
-whereas in~$W$ it is $q-2p+1$ when the sum is fixed.
-Thus
-\begin{equation}
-\label{eq:share-gap}
-Q_3-W(p,q;r,s)
-=(p-1)(r-p)(s-p)+f(t),
-\end{equation}
-where we obtain the polynomial~$f$ by setting $r=p$ and $s=q-2-t$
-in the difference.
-We use the same polynomial at both endpoints even if $q-2-t<p$ there.
-With $p,q$ fixed the count is quadratic in~$t$,
-and every other term of \cref{eq:C2,eq:share-bound}
-has degree at most two after substitution.
-The quadratic coefficient and endpoint values from \cref{eq:C2} are
-\begin{align*}
-[t^2]f(t)
-&=-\frac{2pq-3p+1}{2},
-\\
-6f(0)
-&=(p-1)\brk[s]1{(7p+6)(q-p-2)+4p(p+4)},
-\\
-6f(p-1)
-&=(p-1)\brk[s]1{(4p^2+1)(q-2)+4p-3}+6\Lambda(p,q).
-\end{align*}
-Since $q\ge p+2$,
-concavity gives $f(t)\ge 0$ on the entire interval,
-including the single point when $p=1$.
-This proves \cref{ineq:share-bound}.
+It remains to prove that each summand is nonnegative.
+If $p\le r$, then $N_2^{\lab}=0$ by \cref{lem:support}, so
+$C_2^{\lab}\ge0$ by \cref{eq:quadratic-incoming}.
+Since $s+t\le q-2$, we have $J\ne\varnothing$, and each summand
+is either zero or $C_2^{\lab}/\abs{J}$.
+For $p>r$, the claim follows from \cref{lem:quadratic-small} when $s<q$
+and from \cref{lem:quadratic-large} when $s\ge q$.
 \end{proof}
 
-\begin{proof}[Proof of \cref{prop:quadratic}]
-If at least two arms reach~$p$,
-apply \cref{lem:polynomial-allocation} by symmetry to each arm eligible for a share.
-Otherwise the equal-sharing rule only requires us to prove
-$F(r,s,t):=C_2^{\lab}((r,s,t);p,q)\ge 0$,
-where we sort $r\ge s\ge t$ and take $q=r+s+t+2-p$.
-If $r\ge q$,
-then \cref{lem:support} makes the quadratic numerator zero,
-so only nonnegative linear allocations remain.
+\begin{lemma}
+\label{lem:quadratic-small}
+If $p>r$ and $s<q$, then $C_2^{\lab}(\mathbf v;p,q)\ge0$.
+\end{lemma}
+\begin{proof}
+If $q=1$, then $s=t=0$ and $p=r+1$.
+By \cref{eq:C2}, we have $C_2^{\lab}(\mathbf v;p,q)=0$.
+Henceforth assume that $q\ge2$.
 
-Suppose first that $r<p$. No arm permits a removal.
-The three nonnegative differences $p-1-v_i$ sum to $2p-1-q$,
-so $p\le q\le 2p-1$.
-Any two arms sum to at least $p-1$, hence \cref{eq:bounded-compositions}
-gives $B_{p-1}=\tau(p)-\sum_i\tau(p-1-v_i)$.
-Eliminating the sum of squares by expanding
-$\bigl(\sum_i(p-1-v_i)\bigr)^2$ in \cref{eq:C2} gives
+First suppose that $r<q$.
+Since $v_i<q\le p$ for all $i$, we have
+$v_i+v_j=p+q-2-v_h\ge p-1\ge q-1$. Thus \cref{eq:bounded-compositions} gives
+$B_{q-1}(\mathbf v)=\tau(q)-\sum_i\tau(q-1-v_i)$.
+\cref{eq:C2} reduces to
 \begin{equation}
 \label{eq:quadratic-small}
 \begin{split}
-F(r,s,t)
-={}&(2pq-p-q)\sum_{i<j}(p-1-v_i)(p-1-v_j)\\
-&+(q-p)\bigl[pq(2p-1-q)+(p-1)(pq-p-q)\bigr]\ge0.
+C_2^{\lab}(\mathbf v;p,q)
+={}&(2pq-p-q)\sum_{i<j}(q-1-v_i)(q-1-v_j)\\
+&+(p-q)\bigl[pq(2q-1-p)+(q-1)(pq-p-q)\bigr]\ge0.
 \end{split}
 \end{equation}
-Indeed $pq-p-q=(p-1)(q-1)-1\ge0$ for $p\ge2$,
-and $p=1$ forces $q=1$.
+Indeed, $2q-1-p=\sum_i(q-1-v_i)\ge0$.
+Moreover, $pq-p-q=(q-1)(p-1)-1\ge0$.
 
-It remains to treat $s,t<p\le r<q$.
-Keep $p,s,t$ fixed. As $r$ decreases to $p-1$, the larger part
-decreases from $q$ to $s+t+1$, while $q-r-1=s+t+1-p$ stays fixed
-between $0$ and $p-1$.
-The count $B_{p-1}$ is unchanged, and only the first arm loses a removal of~$p$.
-Subtracting the boundary value in \cref{eq:C2} gives
+Now suppose that $r\ge q$.
+Since $r<p$, we have $s+t\ge q-1$. Thus \cref{eq:bounded-compositions} gives
+\[
+B_{q-1}(r,s,t)=B_{q-1}(q-1,s,t)
+=\tau(q)-\tau(q-1-s)-\tau(q-1-t).
+\]
+Substituting these counts into \cref{eq:C2} and subtracting the boundary
+value gives
 \begin{align*}
-6\bigl[F(r,s,t)-F(p-1,s,t)\bigr]
-={}&(s+t+1)(p-1)\bigl[3(s+t)+2\bigr]
+&6\bigl[C_2^{\lab}(\mathbf v;p,q)-C_2^{\lab}((q-1,s,t);s+t+1,q)\bigr]\\
+&\quad=(s+t+1)(q-1)\bigl[3(s+t)+2\bigr]
 \\
-&+(r-p+1)\Bigl[6(2p-1)(p-1-s)(p-1-t)
+&\qquad+(r-q+1)\Bigl[6(2q-1)(q-1-s)(q-1-t)
 \\
-&\qquad +(p+r-q)\bigl(6p(q-r-1)+3p-1\bigr)
+&\qquad\qquad +(q+r-p)\bigl(6q(p-r-1)+3q-1\bigr)
 \\
-&\qquad +2(q-r-1)\bigl(3(p-1)^2-2\bigr)\Bigr].
+&\qquad\qquad +2(p-r-1)\bigl(3(q-1)^2-2\bigr)\Bigr].
 \end{align*}
-All terms are nonnegative for $p\ge2$ since $0\le q-r-1\le p-1$.
-For $p=1$ we have $s=t=q-r-1=0$.
-Thus $F(r,s,t)\ge F(p-1,s,t)\ge0$ by \cref{eq:quadratic-small}.
+Since $0\le p-r-1=s+t+1-q\le q-1$, all terms are nonnegative.
+Thus $C_2^{\lab}(\mathbf v;p,q)\ge C_2^{\lab}((q-1,s,t);s+t+1,q)\ge0$
+by \cref{eq:quadratic-small}.
 \end{proof}
 
-
-
-
-\section{Cubic coefficients needing no allocations}
-\label{sec:raw}
-Sort the parts and arms independently,
-so that
-\[
-a\ge b\ge c\ge1,\qquad r\ge s\ge t,\qquad
-r+s+t+2=a+b+c.
-\]
-Call an arm \emph{large} if it reaches the middle part~$b$,
-and write $I=\{i\colon v_i\ge b\}$.
-By \cref{lem:support,prop:quadratic,eq:cubic-incoming}
-it suffices to consider
+For any two arm parameters $y,z$, define
 \begin{equation}
-\label[ineq]{eq:cubic-range}
-c\le t\le s\le r<a.
+\label{eq:share-bound}
+\Lambda(p,q)
+=\frac{(q-1)(q-2)^2(p-2)}3,
+\qquad
+W(p,q;y,z)
+=\Pi(p,q;y,z)-\Lambda(p,q).
 \end{equation}
+We choose $\Lambda$ to simplify the lower bounds for the cubic coefficients
+in \cref{lem:cubic-two-large-arms,lem:cubic-three-large-arms}.
+
+\begin{lemma}
+\label{lem:quadratic-large}
+Let $(i,j,h)$ be any permutation of $(1,2,3)$ such that $v_j,v_h\ge q$.
+Then
+\begin{equation}
+\label[ineq]{ineq:share-bound}
+[e_p e_q]_{\lab}[\mathbf z^{\mathbf v}]P_i^{(2)}\ge W(p,q;v_j,v_h)>0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Substituting \cref{eq:Pi} and $p=v_i+v_j+v_h+2-q$ into \cref{eq:share-bound}
+and simplifying gives
+\begin{align*}
+6W(p,q;v_j,v_h)
+={}&3(q+1)\bigl[(v_j-q)^2+(v_h-q)^2\bigr]+6(p-q+2)(v_j-q)(v_h-q)
+\\
+&+2(3qv_i+q^2+q+7)(v_j+v_h-2q)
+\\
+&+2\bigl[10(q-1)^2+6(q-1)+3\bigr]v_i+2(q^3-q^2+4q+2).
+\end{align*}
+all terms are nonnegative and the last is positive.
+
+First suppose that $s\ge q>t$.
+Since $v_j,v_h\ge q$, we must have $i=3$.
+Here $J=\{3\}$, so \cref{eq:equal-sharing} assigns the entire coefficient
+to the third arm. It suffices to prove $C_2^{\lab}(\mathbf v;p,q)\ge W(p,q;r,s)$.
+By \cref{eq:bounded-compositions},
+$B_{q-1}(\mathbf v)=\tau(q)-\tau(q-1-t)$.
+Substituting this count into \cref{eq:C2} gives
+\begin{align*}
+&6\bigl(C_2^{\lab}(\mathbf v;p,q)-W(p,q;r,s)\bigr)\\
+&\quad=6(q-1)(r-q)(s-q)\\
+&\qquad+(q-1-t)\bigl[(7q+6)(p-q-2)+4q(q+4)\bigr]\\
+&\qquad+t\bigl[(6q^2-8q+9)(p-2)+4q-3\bigr]\\
+&\qquad+3(2pq-3q+1)t(q-1-t).
+\end{align*}
+Since $r,s\ge q$, $p=r+s+t+2-q\ge q+2$ and $0\le t\le q-1$,
+all terms on the right are nonnegative.
+This proves \cref{ineq:share-bound}.
+
+Now suppose that $t\ge q$.
+Here $J=\varnothing$, so by \cref{eq:equal-sharing} each arm~$i$ receives
+$\Pi(p,q;v_j,v_h)=W(p,q;v_j,v_h)+\Lambda(p,q)\ge W(p,q;v_j,v_h)>0$.
+\end{proof}
+
+Together, \cref{lem:quadratic-small,lem:quadratic-large} establish
+the nonnegativity of all labeled quadratic coefficients of $C_2$
+and their allocations, as asserted in \cref{prop:quadratic-allocation}.
+In the next section, we use the lower bound in \cref{ineq:share-bound}
+to offset possible negative cubic coefficients of $N$.
+
+\section{Nonnegativity of the cubic coefficients}
+\label{sec:raw}
+Let $(a,b,c)\vdash n$. By symmetry, we may assume $r\ge s\ge t$.
+Our goal is to prove $C_3^{\lab}\ge0$.
+By \cref{eq:cubic-incoming} and \cref{prop:quadratic-allocation},
+$C_3^{\lab}\ge N_3^{\lab}$. If $t<c$ or $r\ge a$, then
+$N_3^{\lab}=0$ by \cref{lem:support}, so it remains to consider
+$c\le t\le s\le r<a$.
+
+Call an arm \emph{large} if it reaches the middle part~$b$,
+and put $I=\{i\colon v_i\ge b\}$.
 In this range every arm permits a removal of~$c$,
 the arms in~$I$ permit a removal of~$b$,
 and none permits a removal of~$a$.
-These statements refer to labeled occurrences even when two parts coincide.
 
-
-
-\subsection{Canceling the cutoff in the composition counts}
-\label{sec:cubic-counts}
-We first simplify \cref{eq:N3} for all four possible sizes of~$I$.
-Set
-\[
-g_i=\tau_+(b-v_i-1),\qquad
-h_i=\tau_+(b+c-v_i-1).
-\]
-Every pair of arm parameters has sum at least $b+c-1$
-because the omitted arm is below~$a$.
-Hence \cref{eq:bounded-composition-symmetry,eq:bounded-compositions}
-give the unshifted counts
-\begin{equation}
-\label{eq:unshifted-counts}
-B_{c-1}(\mathbf v)
-=\tau(c),\qquad
-B_{b-1}(\mathbf v)
-=\tau(b)-\sum_i g_i,\qquad
-B_{a-1}(\mathbf v)
-=B_{b+c-1}(\mathbf v)
-=\tau(b+c)-\sum_i h_i.
-\end{equation}
-After a removal of~$c$ or~$b$,
-the pair sums are still at least $b-1$ or $c-1$,
-respectively.
-Thus
-\begin{align}
-\label{eq:shifted-counts}
-B_{b-1}(\mathbf v-c\mathbf e_i)
-&=B_{b-1}(\mathbf v)+g_i-h_i
-\qquad\text{for every arm~$i$},\nonumber
-\\
-B_{c-1}(\mathbf v-b\mathbf e_i)
-&=\tau(c)-h_i
-\qquad\text{for $i\in I$}.
-\end{align}
-For each large arm the coefficient of~$h_i$ in \cref{eq:N3} is
-$2a(b+c)-2ab-2ac=0$.
-For every other arm the argument of~$\tau_+$ in~$h_i$ is positive.
-This removes the cutoff at~$b+c$ from the numerator.
-
-For $\{i,j,h\}=\{1,2,3\}$, a shift of size $k$ on arm $i$
-subtracts $k(v_j+1)(v_h+1)$ from~$A$.
-For shifts of sizes $c,b$ on distinct arms $i,j$, add back $bc(v_h+1)$.
-Use $(v_j+1)(v_h+1)=A-v_i(n-1-v_i)$ and
-$\sum_{j<h}(v_j+1)(v_h+1)=A+n$.
-Writing sums over $I$ as full sums minus the terms for $i\notin I$,
-the terms quadratic in each such $v_i$ cancel against those from $g_i,h_i$.
-Collecting terms in \cref{eq:N3} with $m=\abs{I}$ gives
+\begin{lemma}
+\label{lem:cubic-formula}
+For $c\le t\le s\le r<a$, we have
 \begin{align}
 \label{eq:raw-common}
 N_3^{\lab}
-={}&\bigl[(2-m)(b-1)(a-c)-(c-1)(a-b)\bigr]\bigl[A-b(a+c)\bigr]\nonumber
+={}&\bigl[(2-\abs{I})(b-1)(a-c)-(c-1)(a-b)\bigr]\bigl[A-b(a+c)\bigr]\nonumber
 \\
 &+(a-b)(b-c)\Bigl[(a-c)\sum_{i\notin I}(b-1-v_i)-a(b-1)+c(b-c)\Bigr].
 \end{align}
-
-
-
-\subsection{At most one large arm}
-\label{sec:raw-small}
-\begin{lemma}
-\label{lem:raw-no-large-arm}
-Under \cref{eq:cubic-range},
-if $s<b$ then $N_3^{\lab}\ge 0$.
 \end{lemma}
 \begin{proof}
-First suppose $r<b$. Since $\sum_i(b-1-v_i)=2b-a-c-1\ge0$,
-we have $a-b+1\le b-c\le b-1$. Also,
+Since $v_i\le a-1$, we have $v_j+v_h=n-2-v_i\ge b+c-1$
+for $\{i,j,h\}=\{1,2,3\}$.
+By the symmetry of $B_h$ and \cref{eq:bounded-compositions},
 \[
-A-b(a+c)=(b-1)(a-b+c)+\sum_{i<j}(b-1-v_i)(b-1-v_j).
+\begin{aligned}
+B_{c-1}(\mathbf v)&=\tau(c),\\
+B_{b-1}(\mathbf v)&=\tau(b)-\sum_i\tau(b-1-v_i),\\
+B_{a-1}(\mathbf v)&=\tau(b+c)-\sum_i\tau(b+c-1-v_i),\\
+B_{a-1}(\mathbf v-c\epsilon_i)
+&=B_{b-1}(\mathbf v)+\tau(b-1-v_i)-\tau(b+c-1-v_i),\\
+B_{c-1}(\mathbf v-b\epsilon_i)
+&=\tau(c)-\tau(b+c-1-v_i)\qquad(i\in I).
+\end{aligned}
 \]
-Substituting in \cref{eq:raw-common} with $m=0$ gives
+For $i\in I$, we have $\tau(b-1-v_i)=0$. After substitution into
+\cref{eq:N3}, the coefficient of $\tau(b+c-1-v_i)$ is
+$2a(b+c)-2ab-2ac=0$.
+For $i\notin I$, both arguments are nonnegative, so we use
+$\tau(x)=x(x+1)/2$.
+
+Expanding $A_{\mathbf v}$ by \cref{eq:shifted-arm-factor} and using
+\[
+(v_j+1)(v_h+1)=A-v_i(n-1-v_i),\qquad
+\sum_{j<h}(v_j+1)(v_h+1)=A+n,
+\]
+we obtain \cref{eq:raw-common} after collecting terms.
+\end{proof}
+
+\begin{lemma}
+\label{lem:raw-no-large-arm}
+If $r<a$ and $c\le t\le s<b$, then $N_3^{\lab}\ge0$.
+\end{lemma}
+\begin{proof}
+First suppose that $r<b$.
+Then $\abs{I}=0$, and \cref{eq:raw-common} simplifies to
 \begin{equation}
 \label{eq:raw-small}
 \begin{split}
@@ -1088,14 +1008,14 @@ N_3^{\lab}
 ={}&\bigl[(2b-c-1)(a-b)+2(b-1)(b-c)\bigr]
 \sum_{i<j}(b-1-v_i)(b-1-v_j)\\
 &+(b-1)^2\bigl[(2b-c)(a-b)+2c(b-c)\bigr]\\
-&+(a-b)^2\bigl[(b-1)^2-(b-c)(a-b+1)\bigr]\ge0.
+&+(a-b)^2\bigl[(b-1)^2-(b-c)(a-b+1)\bigr].
 \end{split}
 \end{equation}
+Since $2b-a-c-1=\sum_i(b-1-v_i)\ge0$, we have
+$a-b+1\le b-c\le b-1$. Thus all terms on the right are nonnegative.
 
-Now suppose $r\ge b>s$.
-Here $(b-1-s)+(b-1-t)=b-c-(a-r)$, so $1\le a-r\le b-c$.
-Substituting $A-b(a+c)=r(a+c-r-1)+(b-1-s)(b-1-t)$
-in \cref{eq:raw-common} with $m=1$ gives
+Now suppose that $r\ge b>s$.
+Then $\abs{I}=1$, and \cref{eq:raw-common} simplifies to
 \begin{equation}
 \label{eq:raw-one}
 \begin{split}
@@ -1104,159 +1024,93 @@ N_3^{\lab}
 &+(a-r-1)\bigl(r(b-1)-(a-r)(a-b)\bigr)\Bigr].
 \end{split}
 \end{equation}
-Since $a-r\le b-1$ and $0\le a-b\le r$, the last parenthesis
-is nonnegative, as required.
+Since $b-c-(a-r)=(b-1-s)+(b-1-t)\ge0$, we have
+$1\le a-r\le b-c\le b-1$. Hence $0\le a-b\le r$ and
+$(a-r)(a-b)\le r(b-1)$, so all terms are nonnegative.
 \end{proof}
 
-
-
-
-\section{Cubic coefficients with at least two large arms}
-\label{sec:allocated-cubic}
-Continue to assume \cref{eq:cubic-range}.
-Since at least two arms reach~$b$,
-we have $a>r\ge b$.
-Thus the two parts left by any removal are distinct.
-When we remove the part~$b$ from a large arm~$i$,
-both remaining arms have parameters at least~$c$.
-By \cref{ineq:share-bound} this removal contributes at least
-$(b-1)W(c,a;v_j,v_h)$,
-regardless of whether the shortened arm is deficient.
-
-
-
-\subsection{Three large arms}
-\label{sec:alllarge}
-\begin{proposition}
-\label{prop:cubic-three-large-arms}
-Under \cref{eq:cubic-range},
-if $t\ge b$ then $C_3^{\lab}\ge 0$.
-\end{proposition}
+\begin{lemma}
+\label{lem:cubic-two-large-arms}
+If $c\le t<b\le s$, then $C_3^{\lab}>0$.
+\end{lemma}
 \begin{proof}
-The other two arms also reach~$b$ after any removal of~$c$.
-By \cref{eq:cubic-incoming,ineq:share-bound} we have
+Only the first two arms permit a removal of~$b$, leaving the parts $a,c$.
+Since $r,s,t\ge c$, \cref{ineq:share-bound} gives contributions of at least
+$(b-1)W(a,c;s,t)$ and $(b-1)W(a,c;r,t)$, respectively.
+
+We may remove~$c$ from any of the three arms, leaving the parts $a,b$.
+For our lower bound, it suffices to keep only the contribution from
+the third arm, since the other two are nonnegative by
+\cref{prop:quadratic-allocation}. As $r,s\ge b$, this contribution
+is at least $(c-1)W(a,b;r,s)$ by \cref{lem:quadratic-large}.
+Thus
+\begin{equation}
+\label[ineq]{ineq:two-large}
+C_3^{\lab}
+\ge N_3^{\lab}+(c-1)W(a,b;r,s)
++(b-1)\brk[s]1{W(a,c;r,t)+W(a,c;s,t)}.
+\end{equation}
+Put $T=t-c$, $d=b-t-1$ and $X=r+s-2b$.
+Using \cref{eq:raw-common} with $\abs{I}=2$ and \cref{eq:share-bound}, we obtain
+\begin{align*}
+3\,\mathrm{RHS}\eqref{ineq:two-large}={}&3(T+1)(T+d+1)(T+2d+2)(X+2T+d+3)\\
+&+(c-1)\Bigl[(T+1)^2(20T+21)+d(T+1)(41T+37)\\
+&\qquad+d^2(25T+20)+4d^3\\
+&\qquad+X\bigl((T+1)(10T+7)+d(14T+11)+4d^2\bigr)\Bigr]\\
+&+(c-1)^2\Bigl[(T+1)(24T+7)+d(32T+18)+8d^2\\
+&\qquad+X(13T+13d+10)\Bigr]\\
+&+(c-1)^3(16T+7d+9X+7)+3(c-1)^4.
+\end{align*}
+Since $T,d,X\ge0$ and $c\ge1$, the first term is positive and all
+remaining terms are nonnegative. Hence \cref{ineq:two-large} gives
+$C_3^{\lab}>0$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:cubic-three-large-arms}
+If $t\ge b$ then $C_3^{\lab}\ge 0$.
+\end{lemma}
+\begin{proof}
+Since $r,s,t\ge b\ge c$, each arm permits both removals.
+By \cref{lem:quadratic-large}, we obtain
 \begin{equation}
 \label[ineq]{ineq:three-large}
 C_3^{\lab}
 \ge N_3^{\lab}
-+\sum_{j<h}\brk[s]1{(c-1)W(b,a;v_j,v_h)+(b-1)W(c,a;v_j,v_h)}.
++\sum_{j<h}\brk[s]1{(c-1)W(a,b;v_j,v_h)+(b-1)W(a,c;v_j,v_h)}.
 \end{equation}
-When $b=c$ both occurrences contribute.
-For $m=3$ the sum over small arms in \cref{eq:raw-common} is empty.
-The only dependence on the arms is through $A$, whose coefficient is
-$-(c-1)(a-b)-(b-1)(a-c)$.
-For $p=b,c$, summing as in \cref{eq:sum-pi} over the three pairs of arms gives
-\[
-\sum_{j<h}W(p,a;v_j,v_h)
-=(a-p)(A-n+1)-(p-1)(n-2)^2+H(p,a)-3\Lambda(p,a).
-\]
-Thus the two weighted sums in \cref{ineq:three-large} cancel the coefficient
-of $A$, leaving a bound in $a,b,c$ alone.
-
-Since $n-2=r+s+t\ge3b$, we have $a-c-2\ge2(b-c)\ge0$.
-Substituting $n=a+b+c$ and collecting powers of $b-c$ gives
+Substituting \cref{eq:raw-common} with $\abs{I}=3$ and summing as in \cref{eq:sum-pi}, giving
 \begin{align*}
-C_3^{\lab}
-\ge{}&(c+1)(b-c)^3+(c^2+4c-3)(b-c)^2\\
+\mathrm{RHS}\eqref{ineq:three-large}={}&(c+1)(b-c)^3+(c^2+4c-3)(b-c)^2\\
 &+(c-2)(c-1)\bigl[(c+1)(b-c)+2c(c-1)\bigr]
 \\
 &+(a-c-2)\Bigl[(b-c)^3+(5c-4)(b-c)^2\\
 &\hspace{27mm}+(c-1)(9c-11)(b-c)+2(c-1)^2(3c-4)\Bigr].
 \end{align*}
-All coefficients are nonnegative for $c\ge 2$,
-and the terms with a potentially negative factor vanish when $c=1$.
+Since $n-2=r+s+t\ge3b$, we have $a-c-2\ge2(b-c)\ge0$.
+Since $c$ is a positive integer, all terms are nonnegative.
 \end{proof}
 
-
-
-\subsection{Two large arms}
-\label{sec:twohigh}
-\begin{proposition}
-\label{prop:cubic-two-large-arms}
-Under \cref{eq:cubic-range},
-if $t<b\le s$ then $C_3^{\lab}\ge 0$.
-\end{proposition}
-\begin{proof}
-The smallest arm satisfies $c\le t<b$.
-Write $T=t-c\ge0$ and $d=b-t\ge1$ for its distances from the two smaller parts.
-Removing~$c$ from the smallest arm leaves it as the unique deficient arm,
-so it receives the full coefficient $C_2((r,s,T);b,a)$.
-We can discard the nonnegative contributions from removals of~$c$
-on the other two arms.
-In particular,
-we never need the exact split when a source has several deficient arms.
-Together with the two removals of~$b$ this gives
-\begin{equation}
-\label[ineq]{ineq:two-large}
-C_3^{\lab}
-\ge N_3^{\lab}+(c-1)C_2((r,s,T);b,a)
-+(b-1)\brk[s]1{W(c,a;r,t)+W(c,a;s,t)}.
-\end{equation}
-In \cref{eq:raw-common}, $m=2$ and the sum over small arms is $d-1$.
-Using $a=r+s-b+T+2$ gives
-\begin{align*}
--N_3^{\lab}
-=(a-b)\bigl[{}&(c-1)(r-b)(s-b)+\bigl((b-1)t+c-1\bigr)(r+s-2b)
-\\
-&+(b-c)T(T+1)+(b^2-1)t+c-1\bigr].
-\end{align*}
-For the quadratic term in \cref{ineq:two-large},
-use $B_{b-1}(r,s,T)=\tau(b)-\tau(b-T-1)$ in \cref{eq:C2}.
-Only the two large arms permit a removal of~$b$,
-and neither reaches~$a$.
-Substitute these expressions and \cref{eq:share-bound}
-in \cref{ineq:two-large}.
-Using $(r-b)^2+(s-b)^2=(r+s-2b)^2-2(r-b)(s-b)$
-cancels the terms in $(r+s-2b)^2$.
-Collecting the remaining terms by their dependence on $r-b$ and $s-b$ gives
-\begin{align*}
-\frac{6C_3^{\lab}}{b-1}
-\ge{}&12c(T+1)d^2
-\\
-&+d\bigl[30cT^2+6(4c^2+3c+2)T+16c^2-4c+12\bigr]
-\\
-&+12cT^3+6(5c^2-3c+2)T^2
-\\
-&+2\bigl[6c^3+(c-1)(13c-12)\bigr]T+(c-1)(10c^2+4c)
-\\
-&+(r+s-2b)\Bigl[d(12cT+15c-3)+6cT^2\\
-&\hspace{30mm}+6c(2c-1)T+(c-1)(25c-18)\Bigr]\\
-&+6(c-1)(r-b)(s-b).
-\end{align*}
-Since $r,s\ge b\ge2$ and $c\ge1$,
-every term on the right is nonnegative.
-\end{proof}
-
-
-
+Thus all labeled cubic coefficients of $C_3$ are nonnegative.
 
 \section{Proof of the main theorem}
 \label{sec:completion}
 \begin{proof}[Proof of \cref{thm:main}]
-With $\alpha\ge\beta\ge\gamma$, the cases $\gamma=1$ and $\gamma=2$ are covered
-by the results cited in \cref{sec:introduction}.
-For $\gamma\ge3$ we use \cref{eq:theta-kernel},
-retaining all arm lengths in the series since a removal can shorten any arm.
-The allocations are nonnegative and sum correctly by \cref{prop:quadratic}.
-Thus \cref{prop:cubic-reduction} reduces the proof to the cubic residual.
-
-Fix a cubic target and sort its arms and parts as in \cref{sec:raw}.
-Outside \cref{eq:cubic-range} the numerator coefficient vanishes
-by \cref{lem:support}.
-Within this range \cref{lem:raw-no-large-arm} gives a nonnegative numerator
-when at most one arm reaches~$b$.
-In both situations the incoming terms in \cref{eq:cubic-incoming}
-are nonnegative.
-For two and three large arms,
-\cref{prop:cubic-two-large-arms,prop:cubic-three-large-arms}
-give the required residual bound directly.
-Thus $C_3$ is coefficientwise nonnegative, and \cref{prop:cubic-reduction}
-completes the proof.
+By \cref{prop:quadratic-allocation} and \cref{sec:raw}, all labeled
+coefficients of the $P_i^{(2)}$ and $C_3$ are nonnegative.
+Dividing by the positive multiplicity factors $\lambda^!$ gives
+$P_i^{(2)}\ge0$ and $C_3\ge0$. The same division on both sides of
+\cref{eq:quadratic-sum} gives $\sum_i P_i^{(2)}=C_2$.
+The two allocations therefore give
+\[
+\frac{N}{\prod_i D(z_i)}
+=\sum_i\frac{P_i^{(1)}+P_i^{(2)}}{\prod_{j\ne i}D(z_j)}
++\frac{C_3}{\prod_i D(z_i)}.
+\]
+Since $P_i^{(1)}$ and $1/D(z_i)$ are $e$-positive, so is the right-hand side.
+By \cref{eq:theta-kernel},
+every theta graph is $e$-positive.
 \end{proof}
-
-
-
-
 
 \section*{Disclosure of AI use}
 OpenAI's Codex assisted with mathematical exploration,
